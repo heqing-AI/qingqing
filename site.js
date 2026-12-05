@@ -53,9 +53,20 @@
       const copy = node('div'); copy.append(node('h4', update.title), node('p', update.description)); item.append(time, copy); return item;
     }));
     if (!site.updates.length) byId('updateList').append(node('li', '后续进展将在这里更新。'));
-    byId('faqList').replaceChildren(...site.faqs.map(f => {
-      const details = node('details'); details.append(node('summary', f.question), node('p', f.answer)); return details;
-    }));
+    const faqList = byId('faqList'), available = [...faqList.children];
+    const focused = document.activeElement;
+    const questions = site.faqs.map(f => {
+      const index = available.findIndex(el => el.querySelector('summary')?.textContent === f.question);
+      const details = index >= 0 ? available.splice(index, 1)[0] : node('details');
+      if (!details.children.length) details.append(node('summary', f.question), node('p', f.answer));
+      else if (details.querySelector('p').textContent !== f.answer) details.querySelector('p').textContent = f.answer;
+      return details;
+    });
+    available.forEach(el => el.remove());
+    questions.forEach((details, index) => {
+      if (faqList.children[index] !== details) faqList.insertBefore(details, faqList.children[index] || null);
+    });
+    if (faqList.contains(focused) && document.activeElement !== focused) focused.focus({ preventScroll: true });
     const email = site.contactEmail.trim(), contact = byId('contactLink');
     if (email && /^[^\s@<>]+@[a-z0-9.-]+\.[a-z]{2,63}$/i.test(email)) { contact.href = 'mailto:' + email; contact.hidden = false; }
     const date = new Date(publishedAt);
