@@ -12,13 +12,47 @@
     nav.dataset.open = String(open); menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
   });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  const links = [...nav.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  function indicateSection() {
+    const current = sections.filter(section => section.getBoundingClientRect().top < innerHeight * .35).pop();
+    for (const link of links) {
+      if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', indicateSection, { passive: true });
+  window.addEventListener('resize', indicateSection);
+  indicateSection();
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && menu.getAttribute('aria-expanded') === 'true') closeMenu();
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
-  document.querySelectorAll('[data-demo]').forEach(button => button.addEventListener('click', () => {
-    const active = button.dataset.demo;
-    document.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    for (const id of ['photo', 'text', 'feedback']) byId('demo-' + id).hidden = id !== active;
-  }));
+  const steps = [...document.querySelectorAll('[data-demo]')], next = byId('demoNext');
+  let step = 0;
+  function showStep(index) {
+    step = index;
+    steps.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === step));
+      byId(button.getAttribute('aria-controls')).hidden = i !== step;
+    });
+    next.textContent = ['核对文字 →', '查看反馈 →', '回看原稿'][step];
+  }
+  steps.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+  next.addEventListener('click', () => showStep((step + 1) % steps.length));
+  showStep(0);
+  next.hidden = false;
+
+  const tip = byId('cloudTip');
+  const tips = ['错题先别看答案，试着说出卡在哪一步。', '读材料时，先圈出问题里的动词。', '看到增长率，先找清楚基期的数。', '休息一下，看看窗外的云。'];
+  let tipIndex = 0, timer;
+  byId('cloudButton').addEventListener('click', () => {
+    clearTimeout(timer);
+    tip.hidden = false;
+    tip.textContent = tips[tipIndex++ % tips.length];
+    timer = setTimeout(() => { tip.hidden = true; }, 5200);
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') tip.hidden = true; });
 
   const featureIds = new Set(['practice', 'essay', 'ocr', 'review', 'sync', 'ai']);
   const isText = (s, max, empty = false) => typeof s === 'string' && s.length <= max && (empty || !!s.trim());
@@ -37,7 +71,10 @@
     return element;
   }
   function render(site, publishedAt) {
-    byId('heroTitle').textContent = site.title;
+    const heading = byId('heroTitle');
+    const rows = site.title.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    heading.classList.toggle('long', rows.length > 2 || rows.some(line => Array.from(line).length > 6));
+    heading.replaceChildren(...rows.map(line => node('span', line)));
     byId('heroDescription').textContent = site.description;
     byId('siteNotice').textContent = site.notice; byId('siteNotice').hidden = !site.notice.trim();
     byId('statusTitle').textContent = site.statusTitle;

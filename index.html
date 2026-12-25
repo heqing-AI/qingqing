@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFF6F9">
+  <meta name="theme-color" content="#FFF9F7">
   <meta name="description" content="青云智考，围绕行测练习、申论批改、拍照识字与复盘整理，认真打磨你的备考体验。App 持续完善中，下载开放情况以官网公告为准。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.qingyunzhikao.dpdns.org; base-uri 'self'; form-action 'none'; object-src 'none'">
   <title>青云智考｜真题刷到熟，申论改到懂</title>
@@ -12,11 +12,13 @@
   <meta property="og:title" content="青云智考｜真题刷到熟，申论改到懂">
   <meta property="og:description" content="了解青云智考的功能与上线进展。App 持续完善中，下载暂未开放。">
   <meta property="og:url" content="https://heqing-ai.github.io/qingqing/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E94A7A'/%3E%3Cpath d='M9 22.5l9.6-9.6 3.1 3.1-9.6 9.6H9z' fill='white'/%3E%3Ccircle cx='10.5' cy='10.5' r='2.4' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="./sky-cloud.svg">
+  <link rel="preload" as="image" href="./cloud-study.webp">
+  <link rel="stylesheet" href="./site.css?v=20261224">
+  <script defer src="./site.js?v=20261224"></script>
+  <script defer src="./study.js?v=20261224"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="icon-practice" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4zM20 4h-4a3 3 0 0 0-3 3M20 4v14h-3"/></symbol>
@@ -25,53 +27,100 @@
   <symbol id="icon-review" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol>
   <symbol id="icon-sync" viewBox="0 0 24 24"><path d="M3 4h14v11H3zM7 20h7M10 15v5M19 9h3v13h-7v-4"/></symbol>
   <symbol id="icon-ai" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 1Q23 17 39 20 23 23 20 39 17 23 1 20 17 17 20 1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
 </svg>
 <header class="header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="青云智考首页">
-      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#E94A7A"/><path d="M9 22.5l9.6-9.6 3.1 3.1-9.6 9.6H9z" fill="white"/><circle cx="10.5" cy="10.5" r="2.4" fill="white"/></svg>
-      <span>青云智考<small>认真练习，清楚进步</small></span>
-    </a>
-    <button class="menu-button" id="menuBtn" aria-label="打开导航" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
-    <nav class="nav" id="nav" aria-label="页面导航">
-      <a href="#features">产品功能</a><a href="#practice">备考方式</a><a href="#updates">上线进展</a><a href="#faq">常见问题</a>
+  <div class="wrap toolbar">
+    <a href="#top" class="brand" aria-label="青云智考首页"><img src="./sky-cloud.svg" width="51" height="45" alt="">青云智考</a>
+    <nav id="nav" class="nav" aria-label="主导航">
+      <a href="#practice">行测练习</a><a href="#essay">申论体验</a><a href="#features">学习工具</a><a href="#faq">常见问题</a>
     </nav>
+    <a class="launch-link" href="#updates"><span></span>上线进展</a>
+    <button type="button" class="menu-button" id="menuBtn" aria-label="打开导航" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
   </div>
 </header>
 <main id="main">
-  <div id="top" class="wrap"><p class="notice" id="siteNotice">App 正在完善，下载暂未开放。正式开放后将在官网公布。</p></div>
-  <section class="hero wrap" aria-labelledby="heroTitle">
-    <div class="hero-copy">
-      <p class="product-kind">为行测与申论，留一份认真</p>
-      <h1 id="heroTitle">真题刷到熟<br>申论改到懂</h1>
-      <p class="lede" id="heroDescription">把行测练习、申论批改、拍照识字与复盘整理放在一起。青云智考正在持续完善，让备考的每一步更清楚。</p>
-      <div class="actions"><a class="button primary" href="#features">了解产品功能</a><a class="button secondary" href="#updates">查看上线进展</a></div>
-      <p class="hero-note">从一道题，到一份作答，再到下一次进步。</p>
-    </div>
-    <div class="hero-visual">
-      <div class="demo" aria-label="申论学习流程示意">
-        <div class="demo-heading"><span class="demo-mark">申</span><div><b>把写过的，变成学会的</b><p>申论学习流程示意</p></div><span class="demo-tag">功能演示</span></div>
-        <div class="demo-switch" aria-label="选择演示步骤">
-          <button type="button" data-demo="photo" aria-pressed="true" aria-controls="demo-photo">手写作答</button>
-          <button type="button" data-demo="text" aria-pressed="false" aria-controls="demo-text">核对文字</button>
-          <button type="button" data-demo="feedback" aria-pressed="false" aria-controls="demo-feedback">查看反馈</button>
+  <section class="sunrise" aria-labelledby="heroTitle">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="small-title"><span class="bloom" aria-hidden="true">✿</span>公务员考试备考助手</p>
+        <h1 id="heroTitle"><span>真题刷到熟</span><span>申论改到懂</span></h1>
+        <p id="heroDescription" class="lede">从行测错题到申论手稿，把练习、解析和复盘放在一起。每次打开青云智考，都知道下一步该练什么。</p>
+        <div class="actions">
+          <a class="button primary" href="#practice">试做三道题<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button secondary" href="#essay"><svg aria-hidden="true"><use href="#play"/></svg>看申论示例</a>
         </div>
-        <div class="demo-panels">
-          <div id="demo-photo" class="demo-panel">
-            <div class="answer-paper"><div class="paper-top"><span>申论作答示意</span><span>概括题</span></div><p class="sample-question">请概括材料中基层服务存在的主要问题。</p><div class="handwriting">一是服务渠道不够畅通，<br>群众诉求反馈不够及时。<br>二是资源配置不够均衡，<br>部分地区服务供给不足。</div><span class="paper-note">认真写下自己的理解</span></div>
-          </div>
-          <div id="demo-text" class="demo-panel" hidden><div class="text-result"><span class="result-label">识字后先核对</span><h3>保留原意，再提交</h3><p>一是服务渠道不够畅通，群众诉求反馈不够及时。</p><p>二是资源配置不够均衡，部分地区服务供给不足。</p><div class="result-tip">检查字词、标点与分段，减少识别偏差。</div></div></div>
-          <div id="demo-feedback" class="demo-panel" hidden><div class="text-result"><span class="result-label">围绕采分点复盘</span><h3>看见写到了哪里</h3><ul class="feedback-list"><li><span class="check">✓</span><div><b>服务反馈</b><p>已经提到渠道与响应问题。</p></div></li><li><span class="check">✓</span><div><b>资源均衡</b><p>已经概括地区之间的供给差异。</p></div></li><li><span class="question-mark">?</span><div><b>回到材料核对</b><p>还有哪些要点，需要补充或合并？</p></div></li></ul></div></div>
-        </div>
-        <p class="demo-caption">以上为功能示意，内容与反馈不代表正式考试评分。</p>
       </div>
-      <span class="visual-note" aria-hidden="true">每次复盘，都有落点。</span>
+      <div class="hero-art">
+        <span class="orbit" aria-hidden="true"></span>
+        <button id="cloudButton" type="button" aria-label="点一下云朵，看一条备考小提示" aria-describedby="cloudTip">
+          <img id="cloud" src="./cloud-study.webp" width="1429" height="1100" fetchpriority="high" alt="背着粉色书包、戴圆眼镜的小云朵在认真做题">
+        </button>
+        <p id="cloudTip" class="cloud-tip" role="status" hidden></p>
+      </div>
     </div>
+    <svg class="skyline" viewBox="0 0 1600 115" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0 64Q51 2 145 47Q249 16 333 76Q446 62 540 96Q738 68 934 96Q1082 48 1220 80Q1305 13 1424 54Q1512 -16 1600 31V115H0Z"/></svg>
   </section>
 
-  <section class="section features-section" id="features" aria-labelledby="featuresTitle">
-    <div class="wrap"><div class="section-head"><div><p class="section-label">围绕真正的备考过程</p><h2 id="featuresTitle">练、问、写、复盘，<br>在一处接起来。</h2></div><p>让题目、作答和自己的理解留在一起。少一点来回切换，多一点有方向的练习。</p></div>
-      <div class="features" id="featureList">
+  <section class="wrap lab" id="practice" aria-labelledby="practiceTitle">
+    <div class="section-head">
+      <div><p class="label"><i></i>行测练习</p>
+      <h2 id="practiceTitle">先来一道，找找手感</h2></div>
+      <p>三道原创练习，选完就看解析。<br>免登录，作答记录只留在当前页面。</p>
+    </div>
+    <div id="quiz" class="quiz" hidden>
+      <div class="paper">
+        <div class="q-top"><span id="qTag"></span><div id="qProgress"></div></div>
+        <h3 id="qText" tabindex="-1"></h3>
+        <div id="qGraphic"></div><div id="qOptions" role="group" aria-labelledby="qText"></div>
+      </div>
+      <aside class="coach" aria-label="练习反馈">
+        <div class="coach-label"><img src="./sky-cloud.svg" alt="" width="35" height="31"><strong>小云讲题</strong></div>
+        <div id="answerCopy" aria-live="polite" aria-atomic="true"></div>
+        <div id="quizActions"></div>
+      </aside>
+    </div>
+    <noscript>请启用 JavaScript 进行互动练习。下方仍可阅读产品说明、手写作答示例和上线进展。</noscript>
+  </section>
+
+  <section class="essay" id="essay" aria-labelledby="essayTitle">
+    <div class="wrap writing">
+      <div class="write-intro">
+        <p class="label"><i></i>申论体验</p>
+        <h2 id="essayTitle">写完这一页，<br>看看哪里能提分</h2>
+        <p>同一份作答，先看原稿，再核对文字，最后对照材料找出遗漏的采分点。</p>
+        <div class="demo-switch" role="group" aria-label="选择演示步骤">
+          <button type="button" data-demo="photo" aria-pressed="true" aria-controls="demo-photo"><span>01</span>手写作答</button>
+          <button type="button" data-demo="text" aria-pressed="false" aria-controls="demo-text"><span>02</span>核对文字</button>
+          <button type="button" data-demo="feedback" aria-pressed="false" aria-controls="demo-feedback"><span>03</span>查看反馈</button>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="demo-frame">
+          <div class="demo-heading"><b>概括题</b><span>申论作答示例</span></div>
+          <p class="material"><strong>材料摘选</strong>　村民办事要跑好几个窗口，反映的问题迟迟等不到回复。邻村增设了便民服务点，本村的老人却只能进城办事。</p>
+          <div class="demo-panels" aria-live="polite">
+            <div id="demo-photo" class="demo-panel"><p class="prompt">请概括材料中基层服务存在的主要问题。</p>
+              <div class="handwriting">一是服务渠道不畅通，群众诉求反馈不及时。二是资源配置不均衡，部分地区服务供给不足。</div>
+            </div>
+            <div id="demo-text" class="demo-panel" hidden><p class="prompt">识别结果核对</p><p>一是服务渠道不畅通，群众诉求<mark>反馈不及时</mark>。二是资源配置不均衡，部分地区<mark>服务供给不足</mark>。</p><small>对照原稿，确认关键词、标点和段落后再提交。</small></div>
+            <div id="demo-feedback" class="demo-panel" hidden><p class="prompt">已覆盖 2 点，还有 1 点可补充</p>
+              <p class="hit"><b>已写到</b>诉求反馈不及时、服务资源不均衡。</p>
+              <p class="miss"><b>再补充</b>“要跑好几个窗口”还反映出办事流程繁琐，可单独列为一点。</p>
+            </div>
+          </div>
+          <div class="demo-end"><small>固定示例，不代表正式考试评分。</small><button type="button" id="demoNext" hidden>下一步</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap tools" id="features" aria-labelledby="featuresTitle">
+    <div class="section-head"><div><p class="label"><i></i>学习工具</p><h2 id="featuresTitle">从刷第一题，到最后一轮复习</h2></div></div>
+<div class="features" id="featureList">
         <article class="feature"><svg aria-hidden="true"><use href="#icon-practice"/></svg><div><h3>行测模块练习</h3><p>按考试与模块选择真题，做完查看解析，集中处理薄弱知识点。</p></div></article>
         <article class="feature"><svg aria-hidden="true"><use href="#icon-essay"/></svg><div><h3>申论逐点复盘</h3><p>围绕题目材料和采分点查看反馈，把漏写的要点与表达问题分开处理。</p></div></article>
         <article class="feature"><svg aria-hidden="true"><use href="#icon-ocr"/></svg><div><h3>答题纸拍照识字</h3><p>把手写作答转为文字，核对识别结果后再提交，减少重复输入。</p></div></article>
@@ -79,28 +128,38 @@
         <article class="feature"><svg aria-hidden="true"><use href="#icon-sync"/></svg><div><h3>多设备接着学</h3><p>围绕同一账号整理学习进度，在手机、平板和电脑间延续练习。</p></div></article>
         <article class="feature"><svg aria-hidden="true"><use href="#icon-ai"/></svg><div><h3>围绕题目问清楚</h3><p>结合题目与自己的思路提问，辅助理解解题方法，再回到题目中验证。</p></div></article>
       </div>
-    </div>
-  </section>
 
-  <section class="section wrap" id="practice" aria-labelledby="practiceTitle">
-    <div class="section-head"><div><p class="section-label">把一天的练习做扎实</p><h2 id="practiceTitle">做过之后，<br>还有下一步。</h2></div><p>青云智考正在完善这套学习流程：从开始练习，到找到下一次该练什么。</p></div>
-    <ol class="workflow"><li><span>选一组题</span><p>围绕目标考试和当前薄弱模块开始。</p></li><li><span>把思路弄懂</span><p>对照解析，记下自己的误区和疑问。</p></li><li><span>练一份作答</span><p>独立写申论，核对文字，再看逐点反馈。</p></li><li><span>留给下次复习</span><p>整理错题、笔记与需要重练的内容。</p></li></ol>
   </section>
-
-  <section class="section updates-section" id="updates" aria-labelledby="statusTitle">
+  <section class="updates-section" id="updates" aria-labelledby="statusTitle">
     <div class="wrap updates-layout">
-      <div class="launch-status" id="download"><span class="status-badge">下载暂未开放</span><h2 id="statusTitle">认真打磨，<br>再与你见面</h2><p id="statusDescription">我们正在完善手机、平板和电脑上的使用体验。这个页面会持续更新产品进展，下载入口将在准备好后开放。</p><p class="launch-footnote">开放时间以官网后续公告为准。</p></div>
-      <div class="progress-content"><h3>近期进展</h3><ol class="updates" id="updateList"><li><time datetime="2026-12-05">2026.12.05</time><div><h4>官网介绍与进展页上线</h4><p>先了解青云智考的功能与备考方式。App 持续完善中，下载开放时间将在这里公布。</p></div></li></ol></div>
+      <div class="launch-status" id="download">
+        <p class="label"><i></i>上线进展</p>
+        <h2 id="statusTitle">认真打磨，再与你见面</h2>
+        <p id="statusDescription">我们正在完善手机、平板和电脑上的使用体验。下载入口将在准备好后开放。</p>
+        <p id="siteNotice" class="notice">App 正在完善，下载暂未开放。正式开放后将在官网公布。</p>
+      </div>
+      <div class="progress-content"><h3>近期进展</h3>
+        <ol class="updates" id="updateList">
+          <li><time datetime="2026-12-24">2026.12.24</time><div><h4>官网开放互动练习</h4><p>可以体验三道行测练习，也可以跟着一份申论作答看逐点反馈。</p></div></li>
+          <li><time datetime="2026-12-05">2026.12.05</time><div><h4>官网介绍与进展页上线</h4><p>在这里了解产品功能和后续开放安排。</p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap faq-section" id="faq" aria-labelledby="faqTitle"><div><p class="section-label">先把疑问说清楚</p><h2 id="faqTitle">常见问题</h2><p class="faq-intro">关于产品和开放安排，你可能想了解这些。</p></div><div class="faqs" id="faqList">
+  <section class="wrap faq-section" id="faq" aria-labelledby="faqTitle">
+    <div><h2 id="faqTitle">常见问题</h2><p>还有疑问？先从这里看看。</p></div>
+    <div class="faqs" id="faqList">
     <details><summary>现在可以下载 App 吗？</summary><p>暂未开放。我们会在 App 完善并完成验证后，在官网发布正式下载入口。</p></details>
     <details><summary>支持哪些设备？</summary><p>目前围绕 Android 手机、平板和 Windows 电脑完善体验。各平台的实际开放情况以官网后续公告为准。</p></details>
     <details><summary>页面里的演示是真实考试成绩吗？</summary><p>页面展示的是功能示意。AI 批改用于辅助复盘与练习，不代表正式考试评分。</p></details>
     <details><summary>在哪里看后续进展？</summary><p>关注本页的上线进展和公告。下载准备好后，也会在这里公布。</p></details>
   </div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><div><a class="footer-brand" href="#top">青云智考</a><p>认真练习，清楚进步。</p></div><div class="footer-links"><a href="https://api.qingyunzhikao.dpdns.org/privacy" target="_blank" rel="noopener">隐私说明</a><a href="https://api.qingyunzhikao.dpdns.org/terms" target="_blank" rel="noopener">用户协议</a><a id="contactLink" hidden>联系与反馈</a><span>© 2026 青云智考</span><span id="publishedDate" hidden></span></div></div></footer>
+<footer class="footer"><div class="wrap footer-inner">
+  <a class="brand" href="#top"><img src="./sky-cloud.svg" alt="" width="44" height="39">青云智考</a>
+  <div class="footer-links"><a href="https://api.qingyunzhikao.dpdns.org/privacy" target="_blank" rel="noopener">隐私说明</a><a href="https://api.qingyunzhikao.dpdns.org/terms" target="_blank" rel="noopener">用户协议</a><a id="contactLink" hidden>联系与反馈</a><span>© 2026 青云智考</span><span id="publishedDate" hidden></span></div>
+  <a class="up" href="#top" aria-label="回到顶部"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></footer>
 </body>
 </html>
